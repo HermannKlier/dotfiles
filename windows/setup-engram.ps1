@@ -116,12 +116,14 @@ if (Test-Path -LiteralPath $settings -PathType Leaf) {
 if ($installedPackage) {
   Write-Host "[PRESENT] $package registrado en agent-home."
 } else {
-  Write-Host "[PLAN] Instalar $package en el home aislado de Gentle Shell 5.1.0."
+  Write-Host "[BLOCKED] Requiere instalar $package manualmente antes de aplicar."
 }
 if (-not $Apply) {
   Write-Host '[PREVIEW] Ningun archivo, paquete ni tarea fue modificado.'
   return
 }
+
+if (-not $installedPackage) { throw 'Extension 0.4.2 missing; review authorized manual installation before applying. No changes made.' }
 
 if (-not $exeExists) {
   New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
@@ -139,10 +141,6 @@ if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) {
   $line1 = 'Set shell = CreateObject("WScript.Shell")'
   $line2 = 'shell.Run Chr(34) & "' + $exe + '" & Chr(34) & " serve", 0, False'
   @($line1, $line2) | Set-Content -LiteralPath $launcher -Encoding Unicode -ErrorAction Stop
-}
-
-if (-not $installedPackage) {
-  throw 'Instalar extension 0.4.2 manualmente tras comprobar servidor compatible; no se ejecuta setup automatico.'
 }
 
 if (-not $task) {
