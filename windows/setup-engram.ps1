@@ -1,10 +1,10 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  Prepara Engram 3.6.0 y gentle-engram 0.4.2 para Gentle Shell JS 4.9.0.
+  Prepara Engram 3.6.0 y gentle-engram 0.4.2 para Gentle Shell JS 5.1.0.
 .DESCRIPTION
   Vista previa por defecto. -Apply requiere aprobacion y cumplimiento de politicas TI.
-  Requiere Gentle Shell 4.9.0 JS ya instalado, con home aislado. No sobrescribe memorias.
+  Requiere Gentle Shell 5.1.0 JS ya instalado, con home aislado. No sobrescribe memorias.
   Si falta el ejecutable, requiere ZIP oficial y huella SHA-256 previamente verificada.
   No altera ni sustituye tareas existentes con configuraciones distintas.
   No elimina accesos directos Startup automaticamente.
@@ -24,7 +24,7 @@ $exe = Join-Path $HOME 'apps\engram\engram.exe'
 $dir = Split-Path -Parent $exe
 $launcher = Join-Path $dir 'iniciar-oculto.vbs'
 $shell = Join-Path $HOME 'apps\bin\gentle-shell.cmd'
-$piHome = Join-Path $HOME 'apps\GENTLE_SHELL_490\agent-home'
+$piHome = Join-Path $HOME '.gentle-shell\agent'
 $settings = Join-Path $piHome 'settings.json'
 $taskName = 'Engram - Memoria Local'
 $package = 'npm:gentle-engram@0.4.2'
@@ -39,16 +39,16 @@ Write-Host "[INFO] Memorias locales: $HOME\.engram (no se modifican)"
 # Comprobaciones previas, todas de solo lectura.
 if (-not (Test-Path -LiteralPath $shell -PathType Leaf)) {
   if (-not $Apply) {
-    Write-Host '[BLOCKED] Requiere Gentle Shell JS 4.9.0 instalado antes de configurar la extension.' -ForegroundColor Yellow
+    Write-Host '[BLOCKED] Requiere Gentle Shell JS 5.1.0 instalado antes de configurar la extension.' -ForegroundColor Yellow
     Write-Host '[PREVIEW] Engram omitido; no se aplicaron cambios.'
     return
   }
-  throw 'Falta el lanzador Gentle Shell 4.9.0 JS de apps\bin. Ejecutar antes setup-gentle-shell-490.ps1 (preview).'
+  throw 'Falta el lanzador Gentle Shell 5.1.0 JS de apps\bin. Ejecutar antes setup-gentle-shell-510.ps1 (preview).'
 }
-$piPkg = Join-Path $HOME 'apps\GENTLE_SHELL_490\node_modules\gentle-pi\package.json'
-if (-not (Test-Path -LiteralPath $piPkg -PathType Leaf)) { throw 'No se encuentra gentle-pi en la ruta aislada 4.9.0.' }
+$piPkg = Join-Path ((& npm.cmd prefix -g).Trim()) 'node_modules\gentle-pi\package.json'
+if (-not (Test-Path -LiteralPath $piPkg -PathType Leaf)) { throw 'No se encuentra gentle-pi en la ruta npm global.' }
 $piVer = (Get-Content -LiteralPath $piPkg -Raw | ConvertFrom-Json).version
-if ($piVer -ne '4.9.0') { throw "Version de gentle-pi inesperada: $piVer" }
+if ($piVer -ne '5.1.0') { throw "Version de gentle-pi inesperada: $piVer" }
 $exeExists = Test-Path -LiteralPath $exe -PathType Leaf
 if (-not $exeExists) {
   if (-not (Test-Path -LiteralPath $ZipPath -PathType Leaf)) {
@@ -101,19 +101,22 @@ if ($task) {
 $installedPackage = $false
 if (Test-Path -LiteralPath $settings -PathType Leaf) {
   $settingsData = Get-Content -LiteralPath $settings -Raw | ConvertFrom-Json
-  $installedPackage = @($settingsData.packages) -contains $package
+  $installedPackage = @($settingsData.packages) -contains $package -or @($settingsData.packages) -contains 'npm:gentle-engram'
   $physicalPackage = Join-Path $piHome 'npm\node_modules\gentle-engram\package.json'
   if ($installedPackage -and -not (Test-Path -LiteralPath $physicalPackage -PathType Leaf)) {
     Write-Host '[WARN] Extension registrada pero el paquete fisico falta; se planificara reparacion.' -ForegroundColor Yellow
     $installedPackage = $false
   }
-  $otherEngram = @($settingsData.packages | Where-Object { $_ -match '^npm:gentle-engram(@|$)' -and $_ -ne $package })
+  if ($installedPackage -and (Test-Path -LiteralPath $physicalPackage)) {
+    if ((Get-Content -LiteralPath $physicalPackage -Raw | ConvertFrom-Json).version -ne '0.4.2') { throw 'Version fisica de extension distinta; revisar.' }
+  }
+  $otherEngram = @($settingsData.packages | Where-Object { $_ -match '^npm:gentle-engram(@|$)' -and $_ -ne $package -and $_ -ne 'npm:gentle-engram' })
   if ($otherEngram.Count -gt 0) { throw 'Hay otra version gentle-engram registrada. Revisar antes de aplicar.' }
 }
 if ($installedPackage) {
   Write-Host "[PRESENT] $package registrado en agent-home."
 } else {
-  Write-Host "[PLAN] Instalar $package en el home aislado de Gentle Shell 4.9.0."
+  Write-Host "[PLAN] Instalar $package en el home aislado de Gentle Shell 5.1.0."
 }
 if (-not $Apply) {
   Write-Host '[PREVIEW] Ningun archivo, paquete ni tarea fue modificado.'
@@ -129,7 +132,7 @@ if (-not $exeExists) {
 }
 
 # Verificar el ejecutable sin levantar una segunda instancia de servidor.
-& $exe version
+& $exe --version
 if ($LASTEXITCODE -ne 0) { throw 'Engram.exe version fallo. Detener instalacion.' }
 
 if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) {
@@ -139,8 +142,7 @@ if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) {
 }
 
 if (-not $installedPackage) {
-  & $shell install $package
-  if ($LASTEXITCODE -ne 0) { throw 'Fallo la instalacion de gentle-engram.' }
+  throw 'Instalar extension 0.4.2 manualmente tras comprobar servidor compatible; no se ejecuta setup automatico.'
 }
 
 if (-not $task) {
