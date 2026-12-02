@@ -42,10 +42,10 @@ if (Test-Path -LiteralPath $nvimConfig -PathType Leaf) {
 }
 Write-Host 'No changes were made. Run :checkhealth in Neovim for plugin checks.' -ForegroundColor Cyan
 
-Write-Host '--- Gentle Shell JS 4.9.0 / Engram diagnostics (read only) ---'
-$expectedHome = Join-Path $env:USERPROFILE 'apps\GENTLE_SHELL_490\agent-home'
+Write-Host '--- Gentle Shell JS 5.1.0 / Engram diagnostics (read only) ---'
+$expectedHome = Join-Path $env:USERPROFILE '.gentle-shell\agent'
 $expectedLauncher = Join-Path $env:USERPROFILE 'apps\bin\gentle-shell.cmd'
-$gentlePkg = Join-Path $env:USERPROFILE 'apps\GENTLE_SHELL_490\node_modules\gentle-pi\package.json'
+$gentlePkg = Join-Path ((& npm.cmd prefix -g).Trim()) 'node_modules\gentle-pi\package.json'
 if (Test-Path -LiteralPath $gentlePkg -PathType Leaf) {
   $version = (Get-Content -LiteralPath $gentlePkg -Raw | ConvertFrom-Json).version
   Write-Host "[INFO] gentle-pi JS package version: $version"
@@ -60,8 +60,9 @@ if (Test-Path -LiteralPath $expectedLauncher -PathType Leaf) {
 if (Test-Path -LiteralPath (Join-Path $expectedHome 'settings.json') -PathType Leaf) {
   $settings = Get-Content -LiteralPath (Join-Path $expectedHome 'settings.json') -Raw | ConvertFrom-Json
   $packageName = 'npm:gentle-engram@0.4.2'
-  if (@($settings.packages) -contains $packageName) {
-    Write-Host "[OK] Engram extension registered: $packageName"
+  if ((@($settings.packages) -contains $packageName -or @($settings.packages) -contains 'npm:gentle-engram') -and (Test-Path -LiteralPath (Join-Path $expectedHome 'npm\node_modules\gentle-engram\package.json'))) {
+     $actualVersion = (Get-Content -LiteralPath (Join-Path $expectedHome 'npm\node_modules\gentle-engram\package.json') -Raw | ConvertFrom-Json).version
+    Write-Host "[INFO] Engram extension registered; installed version: $actualVersion"
   } else {
     Write-Host '[INFO] gentle-engram@0.4.2 not registered in isolated home.'
   }

@@ -1,5 +1,11 @@
 # Windows Enterprise: Gentleman Programming
 
+**Estado vigente 2026-12-01: Gentle Shell 5.1.0 / Pi 1.7.0.** Ver [guía vigente](gentle-shell-510-enterprise.md), [inventario](versions.json) y [Engram](ENGRAM_STATUS.md). El bootstrap apunta a 5.1.0; scripts nuevos no probados en Windows. No ejecutar -Apply sin revisión y autorización TI. El actualizador solo ofrece diagnóstico. Los instaladores antiguos están deshabilitados.
+
+## Archivo histórico (no seguir instrucciones de instalación antiguas)
+
+# Windows Enterprise: Gentleman Programming
+
 > **Actualización 2026-11-19 — Gentle Shell 4.9.0:** la instalación principal en el equipo de referencia ahora usa `gentle-pi@4.9.0` (Pi 1.5.2), home `%USERPROFILE%\apps\GENTLE_SHELL_490\agent-home` y un lanzador `apps\bin\gentle-shell.cmd`. Engram permanece en 3.6.0 con extensión 0.4.2. **Procedimiento completo, evidencia y reversión:** [gentle-shell-490-enterprise.md](gentle-shell-490-enterprise.md). Los apartados 4.8.0 y anteriores son históricos y no son la configuración vigente. El instalador `-Apply` 4.9.0 aún no ha sido probado en PC nueva. No ejecutar los scripts npm globales heredados como actualizadores de esta instalación aislada.
 
 
