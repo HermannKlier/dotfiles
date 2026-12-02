@@ -2,11 +2,15 @@
   "schema_version": 1,
   "observed_on": "2026-12-01",
   "platform": "Windows 11 Enterprise x64",
-  "note": "Windows Enterprise sin admin. Shell 5.1.0 npm global, Pi 1.7.0, launcher y Herdr verificados. Node 24.23.0 y npm 11.21.3 comprobados tras reinicio. URL y SHA256 verificados para Git, Node, GCC, fzf y LazyGit. Scripts de recuperación nuevos no probados en Windows.",
+  "note": "Windows Enterprise sin admin. Shell 5.1.0 npm global, Pi 1.7.0, launcher y Herdr verificados. Node 24.23.0 y npm 11.21.3 comprobados tras reinicio. URL y SHA256 verificados para Neovim, Git, Node, GCC, fzf y LazyGit. Scripts de recuperación nuevos no probados en Windows.",
   "tools": [
     {
       "name": "Neovim",
-      "version": "0.12.4"
+      "version": "0.12.7",
+      "url": "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-win64.zip",
+      "sha256": "c487a2c4fbbe633b62e2c981dbd775c1fd01e11312043d15ca613532565e54ab",
+      "status": "validated_local_upgrade",
+      "note": "ZIP oficial x64; SHA256 coincidente. PATH actualizado, arranque en nueva terminal confirmado, 0.12.4 eliminado. Configuración y datos preservados. Lazy, LazyVim, fzf-lua, vim.treesitter y parser Python verificados. E5009 inicial no reproducido; causa pendiente. Proveedores opcionales con advertencias; plugins no actualizados."
     },
     {
       "name": "Git",
