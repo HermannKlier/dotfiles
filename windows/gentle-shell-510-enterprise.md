@@ -16,6 +16,12 @@ Arranque desde lanzador y terminal nueva, interfaz con memoria ready; doctor 10/
 - Diagnóstico 10/10 y recuperación de memoria previa comprobados con Node nuevo; escritura posterior no probada. Herdr mostró memoria ready antes del reinicio. Después del reinicio: versiones correctas y /compatibility ready, active_reuse_authorized true.
 - Eliminado Node 24.17.0 tras comprobar procesos y referencias; su Claude Bridge global 0.9.3 también retirado. Se conserva extensión 0.12.0 en home aislado, sin prueba funcional específica. No se detectaron referencias antiguas en lanzadores ni Lua de Neovim.
 - El instalador automatizado de Node no existe todavía; recuperación manual documentada, sujeta a TI.
+## Actualización Git for Windows (2026-12-01)
+- De 2.53.0.windows.2 a 2.56.1.windows.2 mediante instalador oficial x64, sobre instalación de usuario existente en AppData\Local\Programs\Git.
+- URL y SHA256 en versions.json; digest de API oficial comparado, Authenticode Valid (firmante Johannes Schindelin). Configuración personal respaldada si existía y gitconfig de instalación respaldado localmente.
+- Bash 5.3.20 y Git Credential Manager 3.1.0; credential.helper manager preservado. Git funciona también dentro de Bash. Una ruta Git en PATH.
+- git ls-remote de repositorio público correcto, gh auth status activo por HTTPS, LazyGit 0.65.1 --version reconoce Git nuevo. Gentle Shell y Herdr muestran memoria ready. No se probó push ni autenticación independiente GCM.
+- Recuperación manual mediante instalador aprobado y verificación de firma/hash, sin elevación ni cambios de políticas. No hay automatización de instalación de Git.
 ## Recuperación
 Instalar Node/npm y dependencias autorizadas por TI. Revisar scripts y ejecutar bootstrap en preview. El nuevo setup-gentle-shell-510.ps1 propone instalación JS de versión fija, sin instalar el componente nativo. -Apply NO probado en PC nueva. No usar instaladores 480/490. Restaurar Engram autorizado y verificar /compatibility (ready y active_reuse_authorized true) antes de usar el lanzador que especifica ENGRAM_URL y ENGRAM_BIN; dichos valores omiten la detección automática, no son autorización para usar un servidor incompatible. No ejecutar memory migrate ni sustituir Engram sin respaldo y revisión. Instalar extensión 0.4.2 por separado; autenticar localmente. Validar memoria y delegación de nuevo. 
 ## Limpieza observada
