@@ -1,3 +1,9 @@
+# Engram — estado vigente 2026-12-01
+
+Engram 3.6.0 y gentle-engram 0.4.2 validados con Shell 5.1.0 / Pi 1.7.0: doctor 10/10, lectura, escritura y recuperación, delegación y arranque en Herdr. Servidor ready y active_reuse_authorized true comprobados antes de configurar URL/BIN explícitos. No migrar ni actualizar automáticamente. Setup nativo no aprovisionado; reinicio completo y recuperación en PC nueva pendientes. Ver [guía vigente](gentle-shell-510-enterprise.md).
+
+## Histórico
+
 # Engram en Windows — estado comprobado
 
 ## Estado actual (2026-11-02)
