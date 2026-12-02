@@ -1,6 +1,6 @@
 # Engram — estado vigente 2026-12-01
 
-Engram 3.6.0 y gentle-engram 0.4.2 validados con Shell 5.1.0 / Pi 1.7.0: doctor 10/10, lectura, escritura y recuperación, delegación y arranque en Herdr. Servidor ready y active_reuse_authorized true comprobados antes de configurar URL/BIN explícitos. No migrar ni actualizar automáticamente. Setup nativo no aprovisionado; reinicio completo y recuperación en PC nueva pendientes. Ver [guía vigente](gentle-shell-510-enterprise.md).
+Engram 3.6.0 y gentle-engram 0.4.2 validados con Shell 5.1.0 / Pi 1.7.0: doctor 10/10, lectura, escritura y recuperación, delegación y arranque en Herdr. Servidor ready y active_reuse_authorized true comprobados antes de configurar URL/BIN explícitos. No migrar ni actualizar automáticamente. Setup nativo no aprovisionado. Tras migrar a Node 24.23.0 se verificó doctor 10/10, recuperación de memoria existente y servidor ready después del reinicio de Windows. Escritura con Node nuevo y recuperación en PC nueva pendientes. Ver [guía vigente](gentle-shell-510-enterprise.md).
 
 ## Histórico
 
