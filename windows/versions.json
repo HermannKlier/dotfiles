@@ -2,7 +2,7 @@
   "schema_version": 1,
   "observed_on": "2026-12-01",
   "platform": "Windows 11 Enterprise x64",
-  "note": "Windows Enterprise sin admin. Shell 5.1.0 npm global, Pi 1.7.0, launcher definitivo y Herdr verificados. Scripts de recuperación nuevos no probados en Windows. Solo GCC/fzf/LazyGit tienen URL y SHA256 verificados.",
+  "note": "Windows Enterprise sin admin. Shell 5.1.0 npm global, Pi 1.7.0, launcher y Herdr verificados. Node 24.23.0 y npm 11.21.3 comprobados tras reinicio. URL y SHA256 verificados para Node, GCC, fzf y LazyGit. Scripts de recuperación nuevos no probados en Windows.",
   "tools": [
     {
       "name": "Neovim",
@@ -14,11 +14,15 @@
     },
     {
       "name": "Node.js",
-      "version": "24.17.0"
+      "version": "24.23.0",
+      "url": "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip",
+      "sha256": "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772",
+      "status": "verified_after_reboot",
+      "note": "ZIP comparado con SHASUMS256.txt oficial; instalación anterior eliminada; PATH y lanzador actualizados."
     },
     {
       "name": "npm",
-      "version": "11.13.0"
+      "version": "11.21.3"
     },
     {
       "name": "Go",
@@ -66,7 +70,7 @@
       "name": "Engram",
       "version": "3.6.0",
       "status": "verified_read_write",
-      "note": "Servidor local 127.0.0.1:7437; doctor 10/10, búsqueda, escritura y recuperación verificadas."
+      "note": "Servidor local 127.0.0.1:7437; lectura y escritura verificadas antes de migrar Node. Después de migrar: doctor 10/10 y lectura; servidor ready tras reinicio. Escritura posterior no probada."
     },
     {
       "name": "gentle-engram",
@@ -94,7 +98,7 @@
     },
     {
       "name": "Corepack",
-      "version": "0.35.0"
+      "version": "0.36.0"
     }
   ]
 }
