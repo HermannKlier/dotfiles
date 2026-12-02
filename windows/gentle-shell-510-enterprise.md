@@ -22,6 +22,12 @@ Arranque desde lanzador y terminal nueva, interfaz con memoria ready; doctor 10/
 - Bash 5.3.20 y Git Credential Manager 3.1.0; credential.helper manager preservado. Git funciona también dentro de Bash. Una ruta Git en PATH.
 - git ls-remote de repositorio público correcto, gh auth status activo por HTTPS, LazyGit 0.65.1 --version reconoce Git nuevo. Gentle Shell y Herdr muestran memoria ready. No se probó push ni autenticación independiente GCM.
 - Recuperación manual mediante instalador aprobado y verificación de firma/hash, sin elevación ni cambios de políticas. No hay automatización de instalación de Git.
+## Actualización Neovim 0.12.7 (2026-12-01)
+- ZIP oficial x64 y SHA256 registrados en versions.json. Extracción paralela en apps\nvim-0.12.7\nvim-win64; PATH de usuario actualizado a bin de la nueva versión y respaldo local realizado.
+- Configuración en AppData\Local\nvim respaldada; datos en AppData\Local\nvim-data preservados. Configuración activa sin repositorio Git; revisión upstream exacta desconocida.
+- Arranque limpio y con GentlemanNvim verificados, Lazy 11.17.5, LazyVim, fzf-lua y vim.treesitter correctos. Parser Python devuelve module. Error E5009 inicial no reproducido en comprobaciones posteriores; causa sin determinar. Proveedores opcionales Node/Python/Perl con advertencias.
+- Terminal nueva reconoce 0.12.7; ejecutable anterior 0.12.4 eliminado, configuración y plugins siguen presentes. Obsidian registrado; Orgmode no registrado. No se actualizaron plugins ni archivos Lua.
+- Recuperación manual: extraer ZIP autorizado y verificado, revisar PATH y conservar configuración/datos. No hay instalador automatizado de Neovim. Comparación upstream y personalizaciones pendientes.
 ## Recuperación
 Instalar Node/npm y dependencias autorizadas por TI. Revisar scripts y ejecutar bootstrap en preview. El nuevo setup-gentle-shell-510.ps1 propone instalación JS de versión fija, sin instalar el componente nativo. -Apply NO probado en PC nueva. No usar instaladores 480/490. Restaurar Engram autorizado y verificar /compatibility (ready y active_reuse_authorized true) antes de usar el lanzador que especifica ENGRAM_URL y ENGRAM_BIN; dichos valores omiten la detección automática, no son autorización para usar un servidor incompatible. No ejecutar memory migrate ni sustituir Engram sin respaldo y revisión. Instalar extensión 0.4.2 por separado; autenticar localmente. Validar memoria y delegación de nuevo. 
 ## Limpieza observada
