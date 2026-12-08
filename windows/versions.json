@@ -1,122 +1,130 @@
 {
-  "schema_version": 1,
-  "observed_on": "2026-12-01",
-  "platform": "Windows 11 Enterprise x64",
-  "note": "Windows Enterprise sin admin. Shell 5.1.0 npm global, Pi 1.7.0, launcher y Herdr verificados. Node 24.23.0 y npm 11.21.3 comprobados tras reinicio. URL y SHA256 verificados para Neovim, Git, Node, GCC, fzf y LazyGit. Scripts de recuperación nuevos no probados en Windows.",
-  "tools": [
-    {
-      "name": "Neovim",
-      "version": "0.12.7",
-      "url": "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-win64.zip",
-      "sha256": "c487a2c4fbbe633b62e2c981dbd775c1fd01e11312043d15ca613532565e54ab",
-      "status": "validated_local_upgrade",
-      "note": "ZIP oficial x64; SHA256 coincidente. PATH actualizado, arranque en nueva terminal confirmado, 0.12.4 eliminado. Configuración y datos preservados. Lazy, LazyVim, fzf-lua, vim.treesitter y parser Python verificados. E5009 inicial no reproducido; causa pendiente. Proveedores opcionales con advertencias; plugins no actualizados."
-    },
-    {
-      "name": "Git",
-      "version": "2.56.1.windows.2",
-      "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
-      "sha256": "4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f",
-      "status": "validated_local_upgrade",
-      "note": "SHA256 oficial coincidente, Authenticode Valid. Instalación de usuario conservada; Bash, GCM, gh auth status, git ls-remote público, LazyGit --version y Gentle Shell ready verificados. Sin prueba independiente de autenticación GCM ni push."
-    },
-    {
-      "name": "Node.js",
-      "version": "24.23.0",
-      "url": "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip",
-      "sha256": "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772",
-      "status": "verified_after_reboot",
-      "note": "ZIP comparado con SHASUMS256.txt oficial; instalación anterior eliminada; PATH y lanzador actualizados."
-    },
-    {
-      "name": "npm",
-      "version": "11.21.3"
-    },
-    {
-      "name": "Go",
-      "version": "1.27.2"
-    },
-    {
-      "name": "Gentle Shell",
-      "version": "5.1.0",
-      "note": "npm global gentle-pi; apps\\bin\\gentle-shell.cmd; home .gentle-shell\\agent; memoria y delegación verificadas.",
-      "status": "validated_local_launcher"
-    },
-    {
-      "name": "Gentle AI",
-      "version": "5.1.0",
-      "status": "native_not_installed",
-      "note": "Versión requerida por setup; binario ausente. Consultar TI."
-    },
-    {
-      "name": "ripgrep",
-      "version": "15.2.0"
-    },
-    {
-      "name": "fd",
-      "version": "10.5.0"
-    },
-    {
-      "name": "WinLibs GCC",
-      "version": "16.2.0",
-      "url": "https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-14.0.0-ucrt-r1/winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64ucrt-14.0.0-r1.zip",
-      "sha256": "c1f52294597c0b73786b2a78eb5d176d89226d2f21875eab75e783a8b1cefcc4"
-    },
-    {
-      "name": "fzf",
-      "version": "0.74.4",
-      "url": "https://github.com/junegunn/fzf/releases/download/v0.74.4/fzf-0.74.4-windows_amd64.zip",
-      "sha256": "5e63c0e798406fcb9c51a9fed4988398e25fdabf8c670e32c16caf7b4a7ed02d"
-    },
-    {
-      "name": "LazyGit",
-      "version": "0.65.1",
-      "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.65.1/lazygit_0.65.1_Windows_x86_64.zip",
-      "sha256": "bed669be29204932560836a58dc6519ba43c10ea7dc7df63af8a1d96424e191d"
-    },
-    {
-      "name": "Engram",
-      "version": "3.6.0",
-      "status": "verified_read_write",
-      "note": "Servidor local 127.0.0.1:7437; lectura y escritura verificadas antes de migrar Node. Después de migrar: doctor 10/10 y lectura; servidor ready tras reinicio. Escritura posterior no probada."
-    },
-    {
-      "name": "gentle-engram",
-      "version": "0.4.2",
-      "status": "verified_510",
-      "note": "0.4.2 instalado; settings no fija versión. No actualizar automáticamente."
-    },
-    {
-      "name": "Pi",
-      "version": "1.7.0",
-      "status": "bundled_verified"
-    },
-    {
-      "name": "pi-claude-bridge",
-      "version": "0.12.0",
-      "status": "installed_not_functionally_tested"
-    },
-    {
-      "name": "Herdr",
-      "version": "0.9.5"
-    },
-    {
-      "name": "WezTerm",
-      "version": "20240203-110809-5046fc22"
-    },
-    {
-      "name": "Corepack",
-      "version": "0.36.0"
-    },
-    {
-      "name": "Git Bash",
-      "version": "5.3.20",
-      "status": "verified"
-    },
-    {
-      "name": "Git Credential Manager",
-      "version": "3.1.0",
-      "status": "version_and_config_verified"
-    }
-  ]
+    "schema_version":  1,
+    "observed_on":  "2026-12-08",
+    "platform":  "Windows 11 Enterprise x64",
+    "note":  "Gentle Shell 5.2.1 y Desktop 0.1.35 validados. Recuperacion preview validada; Apply pendiente.",
+    "tools":  [
+                  {
+                      "name":  "Neovim",
+                      "version":  "0.12.7",
+                      "url":  "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-win64.zip",
+                      "sha256":  "c487a2c4fbbe633b62e2c981dbd775c1fd01e11312043d15ca613532565e54ab",
+                      "status":  "validated_local_upgrade",
+                      "note":  "ZIP oficial x64; SHA256 coincidente. PATH actualizado, arranque en nueva terminal confirmado, 0.12.4 eliminado. Configuración y datos preservados. Lazy, LazyVim, fzf-lua, vim.treesitter y parser Python verificados. E5009 inicial no reproducido; causa pendiente. Proveedores opcionales con advertencias; plugins no actualizados."
+                  },
+                  {
+                      "name":  "Git",
+                      "version":  "2.56.1.windows.2",
+                      "url":  "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
+                      "sha256":  "4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f",
+                      "status":  "validated_local_upgrade",
+                      "note":  "SHA256 oficial coincidente, Authenticode Valid. Instalación de usuario conservada; Bash, GCM, gh auth status, git ls-remote público, LazyGit --version y Gentle Shell ready verificados. Sin prueba independiente de autenticación GCM ni push."
+                  },
+                  {
+                      "name":  "Node.js",
+                      "version":  "24.23.0",
+                      "url":  "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip",
+                      "sha256":  "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772",
+                      "status":  "verified_after_reboot",
+                      "note":  "ZIP comparado con SHASUMS256.txt oficial; instalación anterior eliminada; PATH y lanzador actualizados."
+                  },
+                  {
+                      "name":  "npm",
+                      "version":  "11.21.3"
+                  },
+                  {
+                      "name":  "Go",
+                      "version":  "1.27.2"
+                  },
+                  {
+                      "name":  "Gentle Shell",
+                      "version":  "5.2.1",
+                      "note":  "Instalacion npm independiente; 5.1.0 conservada para recuperacion.",
+                      "status":  "validated_cli_desktop"
+                  },
+                  {
+                      "name":  "Gentle AI",
+                      "version":  "5.2.0",
+                      "status":  "native_not_provisioned",
+                      "note":  "Componente nativo pendiente de TI."
+                  },
+                  {
+                      "name":  "ripgrep",
+                      "version":  "15.2.0"
+                  },
+                  {
+                      "name":  "fd",
+                      "version":  "10.5.0"
+                  },
+                  {
+                      "name":  "WinLibs GCC",
+                      "version":  "16.2.0",
+                      "url":  "https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-14.0.0-ucrt-r1/winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64ucrt-14.0.0-r1.zip",
+                      "sha256":  "c1f52294597c0b73786b2a78eb5d176d89226d2f21875eab75e783a8b1cefcc4"
+                  },
+                  {
+                      "name":  "fzf",
+                      "version":  "0.74.4",
+                      "url":  "https://github.com/junegunn/fzf/releases/download/v0.74.4/fzf-0.74.4-windows_amd64.zip",
+                      "sha256":  "5e63c0e798406fcb9c51a9fed4988398e25fdabf8c670e32c16caf7b4a7ed02d"
+                  },
+                  {
+                      "name":  "LazyGit",
+                      "version":  "0.65.1",
+                      "url":  "https://github.com/jesseduffield/lazygit/releases/download/v0.65.1/lazygit_0.65.1_Windows_x86_64.zip",
+                      "sha256":  "bed669be29204932560836a58dc6519ba43c10ea7dc7df63af8a1d96424e191d"
+                  },
+                  {
+                      "name":  "Engram",
+                      "version":  "3.6.0",
+                      "status":  "validated_cli_desktop",
+                      "note":  "Doctor 10/10; persistencia Desktop confirmada por el usuario."
+                  },
+                  {
+                      "name":  "gentle-engram",
+                      "version":  "0.4.2",
+                      "status":  "validated_521",
+                      "note":  "0.4.2 instalado; settings no fija versión. No actualizar automáticamente."
+                  },
+                  {
+                      "name":  "Pi",
+                      "version":  "1.8.0",
+                      "status":  "validated_cli_desktop"
+                  },
+                  {
+                      "name":  "pi-claude-bridge",
+                      "version":  "0.12.0",
+                      "status":  "installed_not_functionally_tested"
+                  },
+                  {
+                      "name":  "Herdr",
+                      "version":  "0.9.5"
+                  },
+                  {
+                      "name":  "WezTerm",
+                      "version":  "20240203-110809-5046fc22"
+                  },
+                  {
+                      "name":  "Corepack",
+                      "version":  "0.36.0"
+                  },
+                  {
+                      "name":  "Git Bash",
+                      "version":  "5.3.20",
+                      "status":  "verified"
+                  },
+                  {
+                      "name":  "Git Credential Manager",
+                      "version":  "3.1.0",
+                      "status":  "version_and_config_verified"
+                  },
+                  {
+                      "name":  "Gentle Shell Desktop",
+                      "version":  "0.1.35",
+                      "status":  "validated_local",
+                      "url":  "https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/tag/v0.1.35",
+                      "sha256":  "52218b44421a10c6a3291ab560b2fdad5bc12d72d6f1a6dc286224855591eade",
+                      "note":  "SHA256 del ZIP Windows x64. NaN, DeepSeek, GLM y subagentes validados."
+                  }
+              ]
 }

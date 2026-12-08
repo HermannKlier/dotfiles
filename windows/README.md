@@ -1,6 +1,6 @@
 # Windows Enterprise: Gentleman Programming
 
-**Estado vigente 2026-12-01: Gentle Shell 5.1.0 / Pi 1.7.0; Node.js 24.23.0 / npm 11.21.3 / Corepack 0.36.0; Git 2.56.1.windows.2 / Bash 5.3.20 / GCM 3.1.0; Neovim 0.12.7.** Ver [guía vigente](gentle-shell-510-enterprise.md), [inventario](versions.json) y [Engram](ENGRAM_STATUS.md). El bootstrap apunta a 5.1.0; scripts nuevos no probados en Windows. No ejecutar -Apply sin revisión y autorización TI. El actualizador solo ofrece diagnóstico. Los instaladores antiguos están deshabilitados.
+**Estado vigente 2026-12-08: Gentle Shell 5.2.1 / Pi 1.8.0; Desktop 0.1.35; Engram 3.6.0; Node.js 24.23.0; npm 11.21.3.** Ver [guia vigente](gentle-shell-521-enterprise.md), [inventario](versions.json) y [Engram](ENGRAM_STATUS.md). Bootstrap actualizado a 5.2.1. Preview validado; Apply pendiente. Gentle AI nativo requiere autorizacion TI.
 
 ## Archivo histórico (no seguir instrucciones de instalación antiguas)
 

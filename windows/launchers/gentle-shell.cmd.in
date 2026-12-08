@@ -1,0 +1,5 @@
+@echo off
+set "ENGRAM_URL=http://127.0.0.1:7437"
+set "ENGRAM_BIN=%USERPROFILE%\apps\engram\engram.exe"
+
+"@NODE@" "@ENTRY@" --isolated %*
