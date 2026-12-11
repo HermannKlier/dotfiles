@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+runtime_values=$(python3 - "$(cat "$HOME/.config/gentle-runtime/config-path")" <<'PY'
+import json
+import os
+import re
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as f:
+    config = json.load(f)
+
+if config["schema_version"] != 1:
+    raise ValueError("Unsupported runtime schema")
+
+for key in ("gentle_shell", "node", "desktop", "engram"):
+    path = os.path.expanduser(config["linux"][key])
+    if not re.fullmatch(r"/[A-Za-z0-9_./-]+", path):
+        raise ValueError("Unsupported runtime path")
+    print(path)
+
+url = config["settings"]["engram_url"]
+if url != "http://127.0.0.1:7437":
+    raise ValueError("Unexpected Engram endpoint")
+print(url)
+PY
+) || return 1
+
+mapfile -t runtime <<< "$runtime_values"
+
+if [ "${#runtime[@]}" -ne 5 ]; then
+    return 1
+fi
+
+SHELL_DIR="${runtime[0]}"
+NODE_DIR="${runtime[1]}"
+APP_DIR="${runtime[2]}"
+export ENGRAM_BIN="${runtime[3]}"
+export ENGRAM_URL="${runtime[4]}"
+
+APP="$APP_DIR/gentle-shell-gpui"
+SERVER="$APP_DIR/gentle-shell-server"
+
+export PATH="$(dirname "$ENGRAM_BIN"):$SHELL_DIR/node_modules/.bin:$NODE_DIR/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib"

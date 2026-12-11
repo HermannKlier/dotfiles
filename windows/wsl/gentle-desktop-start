@@ -2,13 +2,9 @@
 
 set -euo pipefail
 
-export PATH="$HOME/.local/bin:$HOME/apps/gentle-shell-5.2.1/node_modules/.bin:$HOME/apps/node/node-v24.23.0-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib"
+source "$HOME/.local/bin/gentle-runtime"
 
-export ENGRAM_URL="http://127.0.0.1:7437"
-export ENGRAM_BIN="$HOME/.local/bin/engram"
 
-APP_DIR="$HOME/apps/gentle-shell-gpui/gentle-shell-gpui-0.1.36"
-APP="$APP_DIR/gentle-shell-gpui"
 LOG="$HOME/gentle-desktop-startup.log"
 
 if [ ! -x "$APP" ]; then

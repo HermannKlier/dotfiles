@@ -1,2 +1,6 @@
 
 windows/wsl/** text eol=lf
+
+windows/launchers/*.sh text eol=lf
+
+windows/launchers/*.cmd text eol=crlf

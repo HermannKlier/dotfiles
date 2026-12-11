@@ -237,3 +237,11 @@ Detalle operativo: [gentle-shell-480-enterprise.md](gentle-shell-480-enterprise.
 - El procedimiento de **migración 4.8 → 4.9** y su reversión es distinto del instalador para PC nueva. **No ejecutar `setup-gentle-shell-490.ps1 -Apply` sobre un lanzador 4.8.0 existente**: el script rechaza reemplazarlo y se debe realizar la promoción controlada documentada.
 - Esta automatización **todavía no instala por sí sola** Git, Node.js, Go, Neovim, WezTerm, Herdr, y otros componentes. Los scripts `install.ps1` solamente gestionan GCC, fzf y LazyGit.
 - No almacenar en GitHub `auth.json`, memorias, base SQLite, sesiones, tokens ni datos corporativos.
+
+## Current WSL-primary architecture
+
+See [Gentle Runtime](gentle-runtime.md) for the validated
+baseline, command reference, update policy and limitations.
+
+The earlier recovery installer must not be applied over
+the new runtime configuration.

@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-SERVER="$HOME/apps/gentle-shell-gpui/gentle-shell-gpui-0.1.36/gentle-shell-server"
+source "$HOME/.local/bin/gentle-runtime"
 
 if pgrep -x gentle-shell-gp >/dev/null; then
     echo "ERROR: Close Gentle Shell Desktop first."

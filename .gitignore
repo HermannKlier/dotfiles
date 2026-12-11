@@ -35,3 +35,11 @@ auth.json
 # Local backups
 *.backup-*
 backups/
+
+*.tmp
+
+*.replace-backup-*
+
+*.recovery-backup-*
+
+config-path

@@ -30,6 +30,28 @@ if ($Mode -notin @("Check", "Sync", "Fast")) {
     throw "Invalid synchronization mode."
 }
 
+$RuntimePath = Join-Path $PSScriptRoot "gentle-runtime.local.json"
+
+if (
+    [IO.Path]::GetFullPath($ConfigPath) -eq
+    [IO.Path]::GetFullPath(
+        (Join-Path $PSScriptRoot "engram-sync.local.json")
+    ) -and
+    (Test-Path -LiteralPath $RuntimePath)
+) {
+
+    $Runtime = Get-Content -LiteralPath $RuntimePath -Raw |
+        ConvertFrom-Json
+
+    if ($Runtime.schema_version -ne 1) {
+        throw "Unsupported runtime configuration."
+    }
+
+    $Settings.distribution = $Runtime.linux.distribution
+    $Settings.windows_engram = $Runtime.windows.engram
+    $Settings.linux_engram = $Runtime.linux.engram
+}
+
 $Distribution = [string]$Settings.distribution
 
 if ($Distribution -notmatch '^[A-Za-z0-9._-]+$') {
