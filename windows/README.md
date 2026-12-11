@@ -1,3 +1,26 @@
+# Windows Enterprise - Current configuration (2026-12-11)
+
+Gentle Shell CLI 5.2.1 remains available on Windows.
+
+The validated Desktop environment uses authorized Ubuntu WSL,
+Gentle Shell Desktop 0.1.36 and Engram 3.7.2.
+
+Windows Engram remains at 3.6.0.
+
+- [Current WSL recovery guide](gentle-shell-wsl.md)
+- [Version inventory](versions.json)
+- [Engram status](ENGRAM_STATUS.md)
+
+Local bidirectional memory synchronization and automatic Desktop
+startup and shutdown were validated on the reference computer.
+
+Recovery installer Preview passed. Apply remains untested.
+
+The native Windows Desktop documentation below is historical.
+Do not execute obsolete installation procedures.
+
+---
+
 # Windows Enterprise: Gentleman Programming
 
 **Estado vigente 2026-12-08: Gentle Shell 5.2.1 / Pi 1.8.0; Desktop 0.1.35; Engram 3.6.0; Node.js 24.23.0; npm 11.21.3.** Ver [guia vigente](gentle-shell-521-enterprise.md), [inventario](versions.json) y [Engram](ENGRAM_STATUS.md). Bootstrap actualizado a 5.2.1. Preview validado; Apply pendiente. Gentle AI nativo requiere autorizacion TI.
@@ -116,7 +139,7 @@ Se instaló WezTerm 20240203-110809-5046fc22 (ZIP portátil) en la carpeta de us
 
 En %USERPROFILE%/.wezterm.lua se configuró `config.default_prog` con la ruta local de `herdr.exe`, tema OneDark, fuente 11 (ajustada para obtener al menos 140 columnas y mostrar el panel de estado derecho de Gentle Shell) y atajo Ctrl+V para pegar desde el portapapeles. El usuario confirmó que WezTerm abre Herdr automáticamente y que Ctrl+V pega. No se modificó el perfil PowerShell de OneDrive.
 
-Se verificó Gentle Shell con Pi dentro de Herdr, y mem_search recuperó exitosamente la observación 1 del proyecto RBI desde Engram, solo lectura. Una incidencia de texto desalineado en Herdr se corrigió con Clear-Host, pero se debe observar si vuelve a ocurrir. El procedimiento no se ha probado todavía en otro equipo. Gentle AI nativo permanece pendiente.
+Se verificó Gentle Shell con Pi dentro de Herdr, y mem_search recuperó exitosamente la observación 1 del proyecto PROJECT_B desde Engram, solo lectura. Una incidencia de texto desalineado en Herdr se corrigió con Clear-Host, pero se debe observar si vuelve a ocurrir. El procedimiento no se ha probado todavía en otro equipo. Gentle AI nativo permanece pendiente.
 
 **Revisión de instalador:** se sustituyó windows/setup-engram.ps1 porque contenía bloques duplicados y sintaxis dañada. La nueva versión utiliza vista previa por defecto, conserva tareas existentes, valida SHA-256 de ZIP nuevo, respeta el lanzador oculto WScript y contempla gentle-engram@0.4.2. **Sintaxis y ejecución de vista previa validadas en Windows real.** La ruta -Apply y la instalación desde cero siguen sin probarse; ejecutar solo cuando se necesite y con controles TI. La instalación manual probada de Engram no valida automáticamente dicho script.
 

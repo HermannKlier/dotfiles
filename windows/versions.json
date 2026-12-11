@@ -1,8 +1,8 @@
 {
     "schema_version":  1,
-    "observed_on":  "2026-12-08",
+    "observed_on":  "2026-12-11",
     "platform":  "Windows 11 Enterprise x64",
-    "note":  "Gentle Shell 5.2.1 y Desktop 0.1.35 validados. Recuperacion preview validada; Apply pendiente.",
+    "note":  "Windows CLI 5.2.1; Desktop WSL 0.1.36 validated. Recovery Preview passed; Apply pending.",
     "tools":  [
                   {
                       "name":  "Neovim",
@@ -126,5 +126,24 @@
                       "sha256":  "52218b44421a10c6a3291ab560b2fdad5bc12d72d6f1a6dc286224855591eade",
                       "note":  "SHA256 del ZIP Windows x64. NaN, DeepSeek, GLM y subagentes validados."
                   }
-              ]
+              ],
+    "wsl":  {
+                "version":  "3.0.5",
+                "distribution":  "Ubuntu-24.04",
+                "ubuntu":  "24.04.5 LTS",
+                "gentle_shell":  "5.2.1",
+                "pi":  "1.9.1",
+                "gentle_ai":  "5.2.0",
+                "desktop":  "0.1.36",
+                "node":  "24.23.0",
+                "npm":  "11.21.3",
+                "engram":  "3.7.2",
+                "status":  "validated_reference_computer",
+                "recovery_preview":  "passed",
+                "recovery_apply":  "not_tested",
+                "synchronization":  "local_bidirectional",
+                "default_sync_mode":  "Fast",
+                "shutdown_timeout_recovery":  "implemented_not_reproduced",
+                "macos_integration":  "pending"
+            }
 }

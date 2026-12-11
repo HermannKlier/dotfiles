@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SERVER="$HOME/apps/gentle-shell-gpui/gentle-shell-gpui-0.1.36/gentle-shell-server"
+
+if pgrep -x gentle-shell-gp >/dev/null; then
+    echo "ERROR: Close Gentle Shell Desktop first."
+    exit 1
+fi
+
+if [ ! -x "$SERVER" ]; then
+    echo "ERROR: Server executable not found."
+    exit 1
+fi
+
+if pgrep -f "^$SERVER " >/dev/null; then
+
+    if ! SESSIONS=$("$SERVER" list); then
+        echo "ERROR: Unable to verify session states."
+        exit 1
+    fi
+
+    printf '%s\n' "$SESSIONS"
+
+    if ! printf '%s\n' "$SESSIONS" | awk '
+        NR == 1 {
+            if ($1 != "ID" || $2 != "STATE") bad=1
+            next
+        }
+        NF && $2 != "idle" {bad=1}
+        END {exit (bad || NR == 0)}
+    '; then
+        echo "ERROR: Active or unknown session state."
+        echo "Shutdown cancelled."
+        exit 1
+    fi
+
+    echo "Stopping Gentle Shell Server..."
+    if ! "$SERVER" stop; then
+        echo "WARNING: Stop command returned an error."
+        echo "Verifying actual shutdown state..."
+    fi
+
+else
+    echo "Gentle Shell Server is already stopped."
+fi
+
+for i in {1..30}; do
+    if ! pgrep -x gentle-shell-gp >/dev/null && ! pgrep -f "^$SERVER |node .*gentle-shell.*--mode rpc" >/dev/null; then
+        echo "Shutdown verified successfully."
+        exit 0
+    fi
+    sleep 1
+done
+
+echo "ERROR: Residual processes detected."
+exit 1

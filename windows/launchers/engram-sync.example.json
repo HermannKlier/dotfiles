@@ -1,0 +1,11 @@
+{
+    "schema_version":  1,
+    "distribution":  "Ubuntu-24.04",
+    "windows_engram":  "%USERPROFILE%\\apps\\engram\\engram.exe",
+    "linux_engram":  "~/.local/bin/engram",
+    "sync_root":  "%USERPROFILE%\\apps\\ENGRAM-LOCAL-SYNC",
+    "default_mode":  "Fast",
+    "projects":  [
+                     "example-project"
+                 ]
+}

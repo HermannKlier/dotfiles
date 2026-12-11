@@ -11,3 +11,27 @@ sessions/
 herdr/session.json
 herdr/release-notes.json
 herdr/.plugins.lock
+
+
+# Engram private runtime data
+.engram/
+ENGRAM-LOCAL-SYNC/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Credentials and private configuration
+auth.json
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.ps1
+*.local.toml
+*.local.yaml
+
+# Local backups
+*.backup-*
+backups/
