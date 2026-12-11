@@ -10,12 +10,12 @@
                 },
     "linux":  {
                   "distribution":  "Ubuntu-24.04",
-                  "gentle_shell_version":  "5.2.1",
+                  "gentle_shell_version":  "5.3.0",
                   "desktop_version":  "0.1.36",
-                  "gentle_ai_version":  "5.2.0",
+                  "gentle_ai_version":  "5.3.0",
                   "node_version":  "24.23.0",
                   "engram_version":  "3.7.2",
-                  "gentle_shell":  "~/apps/gentle-shell-5.2.1",
+                  "gentle_shell":  "~/apps/gentle-shell-5.3.0",
                   "node":  "~/apps/node/node-v24.23.0-linux-x64",
                   "desktop":  "~/apps/gentle-shell-gpui/gentle-shell-gpui-0.1.36",
                   "engram":  "~/.local/bin/engram"

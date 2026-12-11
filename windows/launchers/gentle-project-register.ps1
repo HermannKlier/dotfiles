@@ -13,7 +13,23 @@ if (-not $runtime.settings.auto_register_projects) {
     return
 }
 
-$root = git -C $ProjectPath rev-parse --show-toplevel 2>$null
+$previousErrorPreference = $ErrorActionPreference
+
+try {
+    $ErrorActionPreference = "Continue"
+
+    $root = git -C $ProjectPath rev-parse --show-toplevel 2>$null
+
+    $gitResult = $LASTEXITCODE
+}
+finally {
+    $ErrorActionPreference = $previousErrorPreference
+}
+
+if ($gitResult -ne 0 -or -not $root) {
+    Write-Host "[INFO] No Git project detected. Registration skipped."
+    return
+}
 
 if ($LASTEXITCODE -ne 0 -or -not $root) {
     Write-Host "No Git project detected. Registration skipped."

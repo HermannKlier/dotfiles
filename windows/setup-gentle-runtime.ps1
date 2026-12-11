@@ -39,7 +39,11 @@ $windowsFiles = @(
     "engram-sync.example.json",
     "gentle-shell.cmd",
     "gentle-shell-win.cmd",
-    "gentle-update.ps1"
+    "gentle-update.ps1",
+    "gentle-upgrade.ps1",
+    "gentle-upgrade.cmd",
+    "gentle-upgrade-backup.sh",
+    "gentle-upgrade-install.sh"
 )
 
 $linuxFiles = @(
@@ -96,6 +100,8 @@ function Resolve-LinuxPath {
 
 $bashFiles = @(
     (Join-Path $source "gentle-cli-linux.sh")
+    (Join-Path $source "gentle-upgrade-backup.sh")
+    (Join-Path $source "gentle-upgrade-install.sh")
 )
 
 foreach ($name in $linuxFiles) {

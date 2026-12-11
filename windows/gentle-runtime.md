@@ -13,11 +13,11 @@ through project-scoped local chunks.
 
 | Component | Windows | Ubuntu |
 |---|---|---|
-| Gentle Shell | 5.2.1 | 5.2.1 |
+| Gentle Shell | 5.2.1 | 5.3.0 |
 | Pi | 1.8.0 | 1.9.1 |
 | Engram | 3.6.0 | 3.7.2 |
 | Node.js | 24.23.0 | 24.23.0 |
-| Gentle AI | Restricted | 5.2.0 |
+| Gentle AI | Restricted | 5.3.0 |
 | Desktop | Restricted | 0.1.36 |
 
 ## Commands
@@ -108,3 +108,76 @@ GitHub stores generic scripts and documentation only.
 
 Do not use this configuration to circumvent organizational
 security policies.
+
+## Controlled runtime upgrades
+
+Maintenance commands:
+
+- gentle-update: check available releases.
+- gentle-upgrade: preview an upgrade.
+- gentle-upgrade -Preview: validate upgrade prerequisites.
+- gentle-upgrade -Apply -Version VERSION: install a candidate.
+- gentle-upgrade -Activate -Version VERSION: activate a candidate.
+- gentle-upgrade -Rollback: restore previous runtime paths.
+
+Candidate installations are kept in separate versioned
+directories. Existing installations are preserved.
+
+Private agent configuration is archived before installation
+with restricted permissions and SHA-256 verification.
+
+The upgrade from 5.2.1 to 5.3.0 was successfully staged
+and activated in Ubuntu.
+
+Windows native remains unchanged.
+
+Rollback restores runtime paths and versions only.
+Full configuration recovery and rollback execution
+have not yet been validated.
+
+Engram, Desktop and Node.js are not upgraded by this helper.
+
+## Desktop integrated browser
+
+The WSL Desktop launcher uses:
+
+    export GENTLE_SHELL_GPUI_WAYLAND=0
+
+This enables XWayland compatibility for the integrated browser.
+The native window title bar is an accepted visual trade-off.
+
+Browser rendering, screenshots and interactive Streamlit
+form handling were successfully validated.
+
+For local web development, prefer running the application
+inside WSL, bound to localhost.
+
+Do not change firewall rules or establish network tunnels
+without organizational authorization.
+
+## Project registration
+
+Directories without a Git repository are skipped instead
+of blocking Desktop startup.
+
+The non-Git registration test passed.
+Full Desktop startup from a non-Git directory still
+requires interactive verification.
+
+## Python development environments
+
+Use independent virtual environments for Windows and WSL.
+
+The uv user-level approach was validated with Python 3.12.3
+in WSL, without elevated privileges.
+
+Keep Linux virtual environments outside shared repositories.
+
+Preserve platform-specific dependencies and validate
+application compatibility before migration.
+
+Avoid simultaneous application instances when they share
+mutable databases.
+
+Application-specific dependency pins and technical data
+belong in their respective private repositories.

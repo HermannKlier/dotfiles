@@ -3,6 +3,7 @@
 set -euo pipefail
 
 source "$HOME/.local/bin/gentle-runtime"
+export GENTLE_SHELL_GPUI_WAYLAND=0
 
 
 LOG="$HOME/gentle-desktop-startup.log"
