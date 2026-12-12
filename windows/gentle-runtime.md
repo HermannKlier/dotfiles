@@ -137,22 +137,22 @@ have not yet been validated.
 
 Engram, Desktop and Node.js are not upgraded by this helper.
 
-## Desktop integrated browser
+## Desktop graphics and application testing
 
-The WSL Desktop launcher uses:
+Use the default Wayland configuration for Gentle Desktop.
 
-    export GENTLE_SHELL_GPUI_WAYLAND=0
+XWayland was tested successfully with the integrated browser,
+but was reverted due to unacceptable desktop performance.
 
-This enables XWayland compatibility for the integrated browser.
-The native window title bar is an accepted visual trade-off.
+Application execution and visual testing can be performed
+from Windows using its native browser.
 
-Browser rendering, screenshots and interactive Streamlit
-form handling were successfully validated.
+Gentle Desktop remains the primary development environment.
 
-For local web development, prefer running the application
-inside WSL, bound to localhost.
+Maintain independent Python virtual environments.
+Avoid simultaneous application instances sharing mutable data.
 
-Do not change firewall rules or establish network tunnels
+Do not modify firewall rules or establish network tunnels
 without organizational authorization.
 
 ## Project registration
